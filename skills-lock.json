@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "frontend-design-improvements-loop": {
+      "source": "Waishnav/self-improvement-frontend-design-skill-loop-for-codex",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/frontend-design-improvements-loop/SKILL.md",
+      "computedHash": "8104dc43c2f329e47dc217d4a7b36dfc49ff9b6e61688f2a24cb41b7ad178f9c"
+    }
+  }
+}
