@@ -6,6 +6,7 @@ export const translations = {
       gallery: "Gallery",
       about: "About",
       contact: "Contact",
+      commission: "Commission",
     },
     hero: {
       tagline: "Original Art · Handmade",
@@ -40,11 +41,11 @@ export const translations = {
       secure: "Secure payment via Stripe",
     },
     chat: {
-      title: "Art Consultant",
-      subtitle: "Online · Art & Material Consultation",
-      placeholder: "Ask about artworks, materials, commissions…",
+      title: "Commission Consultant",
+      subtitle: "Online · Custom Artwork Enquiries",
+      placeholder: "Describe your commission idea…",
       welcome:
-        "Hello! I'm your personal art consultant. I can help you choose the perfect artwork, discuss materials, or answer any questions about the collection. What are you looking for?",
+        "Hello! I specialise in custom art commissions. Tell me about your vision — subject, size, medium, colour palette, and budget (minimum €500) — and I'll help you shape the perfect piece. For other enquiries, please visit our Contact page.",
       send: "Send",
     },
     room: {
@@ -87,6 +88,7 @@ export const translations = {
       gallery: "Galerie",
       about: "Über mich",
       contact: "Kontakt",
+      commission: "Auftrag",
     },
     hero: {
       tagline: "Originale Kunst · Handgemacht",
@@ -121,11 +123,11 @@ export const translations = {
       secure: "Sichere Zahlung über Stripe",
     },
     chat: {
-      title: "Kunstberatung",
-      subtitle: "Online · Kunst- & Materialberatung",
-      placeholder: "Fragen zu Kunstwerken, Materialien, Auftragsarbeiten…",
+      title: "Auftragsberatung",
+      subtitle: "Online · Individuelle Kunstaufträge",
+      placeholder: "Beschreiben Sie Ihre Auftragsidee…",
       welcome:
-        "Hallo! Ich bin Ihre persönliche Kunstberaterin. Ich helfe Ihnen, das perfekte Kunstwerk zu finden, über Materialien zu sprechen oder Fragen zur Sammlung zu beantworten. Was suchen Sie?",
+        "Hallo! Ich bin spezialisiert auf individuelle Kunstaufträge. Erzählen Sie mir von Ihrer Idee — Motiv, Größe, Material, Farbpalette und Budget (ab €500) — und ich helfe Ihnen, das perfekte Werk zu gestalten. Für allgemeine Anfragen besuchen Sie bitte unsere Kontaktseite.",
       send: "Senden",
     },
     room: {
@@ -168,6 +170,7 @@ export const translations = {
       gallery: "Галерея",
       about: "О художнике",
       contact: "Контакт",
+      commission: "Заказ",
     },
     hero: {
       tagline: "Оригинальное искусство · Ручная работа",
@@ -202,11 +205,11 @@ export const translations = {
       secure: "Безопасная оплата через Stripe",
     },
     chat: {
-      title: "Арт-консультант",
-      subtitle: "Онлайн · Консультация по искусству и материалам",
-      placeholder: "Спросите о картинах, материалах, заказах…",
+      title: "Консультант по заказам",
+      subtitle: "Онлайн · Индивидуальные заказы",
+      placeholder: "Опишите вашу идею для заказа…",
       welcome:
-        "Здравствуйте! Я ваш личный арт-консультант. Помогу выбрать идеальное произведение, расскажу о материалах или отвечу на вопросы о коллекции. Что вас интересует?",
+        "Здравствуйте! Я специализируюсь на индивидуальных художественных заказах. Расскажите о вашей идее — тема, размер, техника, цветовая палитра и бюджет (от €500) — и я помогу создать идеальное произведение. Для других вопросов посетите страницу Контакт.",
       send: "Отправить",
     },
     room: {
@@ -245,4 +248,4 @@ export const translations = {
   },
 } as const;
 
-export type Translations = typeof translations.en;
+export type Translations = (typeof translations)[keyof typeof translations];

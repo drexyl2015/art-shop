@@ -15,21 +15,20 @@ export default async function AboutPage() {
 
   const photoUrl = artist?.photo
     ? urlFor(artist.photo).width(700).height(875).fit("crop").url()
-    : null;
+    : "/images/artist/portrait.jpg";
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-20">
       <div className="grid md:grid-cols-2 gap-16 items-start">
         {/* Photo */}
         <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-stone-100">
-          {photoUrl ? (
-            <Image src={photoUrl} alt={artist!.name} fill className="object-cover" priority />
-          ) : (
-            <div
-              className="w-full h-full"
-              style={{ background: "linear-gradient(160deg,#3b2a1a,#78716c)" }}
-            />
-          )}
+          <Image
+            src={photoUrl}
+            alt={artist?.name ?? "The Artist"}
+            fill
+            className="object-cover"
+            priority
+          />
         </div>
 
         {/* Bio */}

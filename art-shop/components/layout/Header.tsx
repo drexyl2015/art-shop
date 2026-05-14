@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ShoppingBag, Menu, X } from "lucide-react";
+import { ShoppingBag, Menu, X, Instagram } from "lucide-react";
 import { useCartStore } from "@/lib/store/cart";
 import { useState } from "react";
 import { clsx } from "clsx";
@@ -15,6 +15,7 @@ export function Header() {
 
   const navLinks = [
     { href: "/artworks", label: t.nav.gallery },
+    { href: "/commission", label: t.nav.commission },
     { href: "/about", label: t.nav.about },
     { href: "/contact", label: t.nav.contact },
   ];
@@ -44,6 +45,17 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
+          {/* Instagram */}
+          <a
+            href="https://www.instagram.com/sadiqsart"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden md:flex p-2 hover:bg-stone-100 rounded-full transition-colors text-stone-600 hover:text-stone-900"
+            aria-label="Follow @sadiqsart on Instagram"
+          >
+            <Instagram className="w-5 h-5" />
+          </a>
+
           {/* Language switcher — desktop */}
           <div className="hidden md:block">
             <LanguageSwitcher />

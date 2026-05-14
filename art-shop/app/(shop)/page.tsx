@@ -1,14 +1,8 @@
 import Link from "next/link";
-import { getFeaturedArtworks, getAllCategories } from "@/lib/sanity/queries";
-import { ArtworkGrid } from "@/components/artwork/ArtworkGrid";
-import { ArrowRight, Package, CreditCard, Truck } from "lucide-react";
-import { RoomVisualizer } from "@/components/room-visualizer/RoomVisualizer";
+import { LocalImage } from "@/components/ui/LocalImage";
+import { ArrowRight, Package, CreditCard, Truck, Instagram, Paintbrush, MessageSquare, Sparkles, CheckCircle2 } from "lucide-react";
 
 export default async function HomePage() {
-  const [featuredArtworks, categories] = await Promise.all([
-    getFeaturedArtworks(),
-    getAllCategories(),
-  ]);
 
   return (
     <>
@@ -56,21 +50,25 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {/* Hero art placeholder — replace with real image via next/image */}
+          {/* Hero artwork grid */}
           <div className="hidden md:grid grid-cols-2 gap-4">
             {[
-              { bg: "bg-brand-900/40", h: "h-64", label: "Textile Series" },
-              { bg: "bg-stone-700/60", h: "h-48 mt-8", label: "Oil Paintings" },
-              { bg: "bg-stone-600/40", h: "h-48", label: "Mixed Media" },
-              { bg: "bg-brand-800/30", h: "h-64 -mt-8", label: "Watercolour" },
+              { src: "/images/hero/artwork-1.jpg", h: "h-64", alt: "Featured artwork", gradient: "linear-gradient(135deg,#1a1412,#3d2b1a)" },
+              { src: "/images/hero/artwork-2.jpg", h: "h-48 mt-8", alt: "Studio artwork", gradient: "linear-gradient(135deg,#1c1917,#44403c)" },
+              { src: "/images/hero/artwork-3.jpg", h: "h-48", alt: "Original painting", gradient: "linear-gradient(135deg,#292524,#78716c)" },
+              { src: "/images/hero/artwork-4.jpg", h: "h-64 -mt-8", alt: "Textile art", gradient: "linear-gradient(135deg,#3b2a1a,#a16207)" },
             ].map((card) => (
               <div
-                key={card.label}
-                className={`${card.bg} ${card.h} rounded-2xl flex items-end p-4 border border-white/5`}
+                key={card.src}
+                className={`relative ${card.h} rounded-2xl overflow-hidden border border-white/5`}
               >
-                <span className="text-xs text-stone-400 uppercase tracking-widest">
-                  {card.label}
-                </span>
+                <LocalImage
+                  src={card.src}
+                  alt={card.alt}
+                  fallbackGradient={card.gradient}
+                  fill
+                  className="rounded-2xl"
+                />
               </div>
             ))}
           </div>
@@ -93,167 +91,251 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── Featured Artworks ──────────────────────────────────── */}
+      {/* ── How it works ───────────────────────────────────────── */}
       <section className="max-w-7xl mx-auto px-6 py-24">
-        <div className="flex items-end justify-between mb-12">
-          <div>
-            <p className="text-brand-500 text-xs uppercase tracking-widest mb-2">
-              Handpicked
-            </p>
-            <h2 className="font-serif text-4xl">Featured Works</h2>
-          </div>
-          <Link
-            href="/artworks"
-            className="hidden md:inline-flex items-center gap-1 text-sm text-stone-500 hover:text-stone-900 transition-colors"
-          >
-            View all <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+        <div className="text-center mb-16">
+          <p className="text-brand-500 text-xs uppercase tracking-widest mb-2">
+            Two Ways to Own Original Art
+          </p>
+          <h2 className="font-serif text-4xl mb-4">How It Works</h2>
+          <p className="text-stone-500 text-sm max-w-xl mx-auto leading-relaxed">
+            Whether you fall in love with a piece already on the wall, or carry
+            a specific vision in your mind — there's a path made for you.
+          </p>
         </div>
 
-        {featuredArtworks.length > 0 ? (
-          <ArtworkGrid artworks={featuredArtworks} />
-        ) : (
-          /* Placeholder skeleton when no artworks are in Sanity yet */
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="group">
-                <div
-                  className="aspect-square rounded-xl mb-4 flex items-end p-5 text-stone-400 text-xs uppercase tracking-widest"
-                  style={{
-                    background: [
+        <div className="grid md:grid-cols-2 gap-6">
+          {/* ── Path A: Buy from Collection ── */}
+          <div className="bg-stone-50 border border-stone-200 rounded-3xl p-8 flex flex-col">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-11 h-11 rounded-full bg-brand-500 text-white flex items-center justify-center text-sm font-bold flex-shrink-0">
+                A
+              </div>
+              <div>
+                <p className="text-xs text-brand-500 uppercase tracking-widest mb-0.5">
+                  Ready to Own
+                </p>
+                <h3 className="font-serif text-2xl leading-tight">
+                  Buy from the Collection
+                </h3>
+              </div>
+            </div>
+
+            <p className="text-stone-500 text-sm leading-relaxed mb-8">
+              Explore an ever-growing collection of original paintings, mixed
+              media, and wearable art. Every piece is one-of-a-kind — once it
+              sells, it is gone forever. No prints. No reproductions.
+            </p>
+
+            <div className="space-y-5 mb-10 flex-1">
+              {[
+                {
+                  icon: Package,
+                  step: "01",
+                  title: "Browse the Gallery",
+                  desc: "Filter by category, medium, or price. Every artwork includes full dimensions, materials, and a detailed description.",
+                },
+                {
+                  icon: CreditCard,
+                  step: "02",
+                  title: "Secure Checkout",
+                  desc: "Pay safely through Stripe. Your payment is encrypted and your details are never stored on our servers.",
+                },
+                {
+                  icon: Truck,
+                  step: "03",
+                  title: "Delivered to Your Door",
+                  desc: "Carefully packed and shipped worldwide via DHL from Dresden, Germany. Tracked from studio to door.",
+                },
+              ].map(({ icon: Icon, step, title, desc }) => (
+                <div key={step} className="flex gap-4">
+                  <div className="flex-shrink-0 w-9 h-9 rounded-full bg-white border border-brand-200 flex items-center justify-center">
+                    <Icon className="w-4 h-4 text-brand-500" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-brand-500 font-medium uppercase tracking-widest mb-0.5">
+                      {step}
+                    </p>
+                    <h4 className="font-medium text-stone-800 text-sm mb-0.5">
+                      {title}
+                    </h4>
+                    <p className="text-stone-500 text-xs leading-relaxed">
+                      {desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <Link
+              href="/artworks"
+              className="inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-7 py-3 rounded-full text-sm font-medium transition-colors"
+            >
+              Browse the Collection
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {/* ── Path B: Commission ── */}
+          <div className="bg-stone-900 text-stone-50 rounded-3xl p-8 flex flex-col">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-11 h-11 rounded-full bg-brand-500 text-white flex items-center justify-center text-sm font-bold flex-shrink-0">
+                B
+              </div>
+              <div>
+                <p className="text-xs text-brand-400 uppercase tracking-widest mb-0.5">
+                  Made for You
+                </p>
+                <h3 className="font-serif text-2xl leading-tight">
+                  Commission Custom Art
+                </h3>
+              </div>
+            </div>
+
+            <p className="text-stone-400 text-sm leading-relaxed mb-8">
+              Have a specific idea, a cherished memory, or a space that needs
+              something truly personal? Commission an original artwork made
+              entirely to your specification — from concept to canvas.
+              Starting from <span className="text-brand-400 font-semibold">€500</span>.
+            </p>
+
+            <div className="space-y-5 mb-10 flex-1">
+              {[
+                {
+                  icon: MessageSquare,
+                  step: "01",
+                  title: "Share Your Vision",
+                  desc: "Tell us the subject, mood, colour palette, dimensions, and intended space. No idea is too detailed or too abstract.",
+                },
+                {
+                  icon: Sparkles,
+                  step: "02",
+                  title: "Consultation & Quote",
+                  desc: "Sadiq reviews your brief and sends a personalised quote within 2 business days. Work begins once you approve.",
+                },
+                {
+                  icon: Paintbrush,
+                  step: "03",
+                  title: "Creation",
+                  desc: "Your artwork is painted by hand, one of a kind, using the finest materials. Progress updates keep you connected.",
+                },
+                {
+                  icon: CheckCircle2,
+                  step: "04",
+                  title: "Approval & Delivery",
+                  desc: "You receive photos for final approval before shipping. Packed with care and delivered worldwide.",
+                },
+              ].map(({ icon: Icon, step, title, desc }) => (
+                <div key={step} className="flex gap-4">
+                  <div className="flex-shrink-0 w-9 h-9 rounded-full bg-stone-800 border border-stone-700 flex items-center justify-center">
+                    <Icon className="w-4 h-4 text-brand-400" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-brand-400 font-medium uppercase tracking-widest mb-0.5">
+                      {step}
+                    </p>
+                    <h4 className="font-medium text-stone-100 text-sm mb-0.5">
+                      {title}
+                    </h4>
+                    <p className="text-stone-400 text-xs leading-relaxed">
+                      {desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <Link
+              href="/commission"
+              className="inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-7 py-3 rounded-full text-sm font-medium transition-colors"
+            >
+              Start a Commission
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Instagram Gallery ─────────────────────────────────── */}
+      <section className="bg-stone-100 py-24 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <p className="text-brand-500 text-xs uppercase tracking-widest mb-2">
+              @sadiqsart
+            </p>
+            <h2 className="font-serif text-4xl mb-3">From the Studio</h2>
+            <p className="text-stone-500 text-sm">
+              A glimpse into the work — follow along for new pieces and behind-the-scenes
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-10">
+            {[
+              { src: "/images/gallery/01.jpg", alt: "Elephant painting" },
+              { src: "/images/gallery/02.jpg", alt: "Diptych faces artwork" },
+              { src: "/images/gallery/03.jpg", alt: "Black and white figure" },
+              { src: "/images/gallery/04.jpg", alt: "Floral portrait" },
+              { src: "/images/gallery/05.jpg", alt: "Euro note painting" },
+              { src: "/images/gallery/06.jpg", alt: "Figure painting with gold" },
+            ].map((img, i) => (
+              <a
+                key={img.src}
+                href="https://www.instagram.com/sadiqsart"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${img.alt} — view on Instagram`}
+                className="relative aspect-square rounded-xl overflow-hidden group block"
+              >
+                <LocalImage
+                  src={img.src}
+                  alt={img.alt}
+                  fallbackGradient={
+                    [
                       "linear-gradient(135deg,#3b2a1a,#5c3d24)",
                       "linear-gradient(135deg,#1c1917,#44403c)",
                       "linear-gradient(135deg,#292524,#78716c)",
                       "linear-gradient(135deg,#451a03,#92400e)",
                       "linear-gradient(135deg,#1c1917,#57534e)",
                       "linear-gradient(135deg,#3b2a1a,#a16207)",
-                    ][i % 6],
-                  }}
-                >
-                  Artwork {i + 1}
+                    ][i]
+                  }
+                  fill
+                  className="group-hover:scale-105 transition-transform duration-500 rounded-xl"
+                />
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 rounded-xl flex items-center justify-center">
+                  <Instagram className="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
-                <div className="space-y-1.5">
-                  <div className="h-2.5 w-20 bg-stone-200 rounded-full animate-pulse" />
-                  <div className="h-4 w-40 bg-stone-200 rounded-full animate-pulse" />
-                  <div className="h-3 w-28 bg-stone-100 rounded-full animate-pulse" />
-                  <div className="h-4 w-16 bg-stone-200 rounded-full animate-pulse" />
-                </div>
-              </div>
+              </a>
             ))}
           </div>
-        )}
 
-        <div className="mt-10 text-center md:hidden">
-          <Link
-            href="/artworks"
-            className="inline-flex items-center gap-1 text-sm text-stone-500 hover:text-stone-900"
-          >
-            View all works <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      </section>
-
-      {/* ── Categories ─────────────────────────────────────────── */}
-      <section className="bg-stone-100 py-24 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <p className="text-brand-500 text-xs uppercase tracking-widest mb-2">
-              Browse by Medium
-            </p>
-            <h2 className="font-serif text-4xl">Collections</h2>
+          <div className="text-center">
+            <a
+              href="https://www.instagram.com/sadiqsart"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-stone-900 hover:bg-stone-700 text-white px-8 py-3.5 rounded-full font-medium transition-colors"
+            >
+              <Instagram className="w-4 h-4" />
+              Follow @sadiqsart
+            </a>
           </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {(categories.length > 0
-              ? categories.map((cat) => ({
-                  label: cat.name,
-                  href: `/artworks?category=${cat.slug.current}`,
-                }))
-              : [
-                  { label: "Paintings", href: "/artworks" },
-                  { label: "Textile Art", href: "/artworks" },
-                  { label: "Watercolour", href: "/artworks" },
-                  { label: "Mixed Media", href: "/artworks" },
-                ]
-            ).map((cat, i) => (
-              <Link
-                key={cat.label}
-                href={cat.href}
-                className="group relative aspect-[3/4] rounded-2xl overflow-hidden flex items-end p-5"
-                style={{
-                  background: [
-                    "linear-gradient(160deg,#292524,#57534e)",
-                    "linear-gradient(160deg,#451a03,#c2410c)",
-                    "linear-gradient(160deg,#1c1917,#44403c)",
-                    "linear-gradient(160deg,#3b2a1a,#a16207)",
-                  ][i % 4],
-                }}
-              >
-                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-300" />
-                <div className="relative">
-                  <p className="text-white font-serif text-xl">{cat.label}</p>
-                  <p className="text-white/60 text-xs mt-1 group-hover:text-white/80 transition-colors">
-                    Explore →
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── How it works ───────────────────────────────────────── */}
-      <section className="max-w-7xl mx-auto px-6 py-24">
-        <div className="text-center mb-14">
-          <p className="text-brand-500 text-xs uppercase tracking-widest mb-2">
-            Simple Process
-          </p>
-          <h2 className="font-serif text-4xl">How it works</h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {[
-            {
-              icon: Package,
-              step: "01",
-              title: "Browse the Gallery",
-              desc: "Explore original artworks across paintings, textiles, and more. Every piece is made by hand.",
-            },
-            {
-              icon: CreditCard,
-              step: "02",
-              title: "Secure Checkout",
-              desc: "Purchase safely through Stripe. Your payment is encrypted and your details are never stored.",
-            },
-            {
-              icon: Truck,
-              step: "03",
-              title: "Delivered to You",
-              desc: "Your artwork is carefully packaged and shipped worldwide. Track your order from studio to door.",
-            },
-          ].map(({ icon: Icon, step, title, desc }) => (
-            <div key={step} className="flex gap-5">
-              <div className="flex-shrink-0 w-12 h-12 rounded-full bg-brand-50 border border-brand-200 flex items-center justify-center">
-                <Icon className="w-5 h-5 text-brand-600" />
-              </div>
-              <div>
-                <p className="text-xs text-brand-500 font-medium mb-1">{step}</p>
-                <h3 className="font-serif text-lg mb-2">{title}</h3>
-                <p className="text-stone-500 text-sm leading-relaxed">{desc}</p>
-              </div>
-            </div>
-          ))}
         </div>
       </section>
 
       {/* ── About artist ───────────────────────────────────────── */}
       <section className="bg-stone-900 text-stone-50 py-24 px-6">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-          {/* Portrait placeholder */}
-          <div
-            className="aspect-[4/5] rounded-2xl hidden md:block"
-            style={{ background: "linear-gradient(160deg,#3b2a1a,#78716c)" }}
-          />
+          {/* Artist portrait */}
+          <div className="relative aspect-[4/5] rounded-2xl hidden md:block overflow-hidden">
+            <LocalImage
+              src="/images/artist/portrait.jpg"
+              alt="The artist in the studio"
+              fallbackGradient="linear-gradient(160deg,#3b2a1a,#78716c)"
+              fill
+              className="rounded-2xl"
+            />
+          </div>
 
           <div>
             <p className="text-brand-400 text-xs uppercase tracking-widest mb-4">
@@ -281,8 +363,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── AI Room Visualizer ─────────────────────────────────── */}
-      <RoomVisualizer />
 
       {/* ── CTA / Contact ──────────────────────────────────────── */}
       <section className="max-w-3xl mx-auto px-6 py-24 text-center">

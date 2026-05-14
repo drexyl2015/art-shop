@@ -42,11 +42,11 @@ export function Footer() {
           </p>
           <div className="flex gap-4">
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/sadiqsart"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-stone-200 transition-colors"
-              aria-label="Instagram"
+              aria-label="Follow @sadiqsart on Instagram"
             >
               <Instagram className="w-5 h-5" />
             </a>

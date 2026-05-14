@@ -25,11 +25,23 @@ export default function ContactPage() {
           <ul className="space-y-4 text-sm text-stone-600">
             <li className="flex items-center gap-3">
               <Mail className="w-4 h-4 text-brand-500 flex-shrink-0" />
-              daresadiq2008@yahoo.com
+              <a
+                href="mailto:daresadiq2008@yahoo.com"
+                className="hover:text-stone-900 hover:underline transition-colors"
+              >
+                daresadiq2008@yahoo.com
+              </a>
             </li>
             <li className="flex items-center gap-3">
               <Instagram className="w-4 h-4 text-brand-500 flex-shrink-0" />
-              @artstudio
+              <a
+                href="https://www.instagram.com/sadiqsart"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-stone-900 hover:underline transition-colors"
+              >
+                @sadiqsart
+              </a>
             </li>
           </ul>
         </div>
