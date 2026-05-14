@@ -38,7 +38,11 @@
       "PowerShell(Get-ChildItem \"$env:APPDATA\\\\Code\\\\User\\\\globalStorage\" -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.Extension -match \"\\\\.\\(jpg|jpeg|png|webp\\)\" } | Sort-Object LastWriteTime -Descending | Select-Object -First 30 FullName, LastWriteTime | Format-List)",
       "PowerShell(Get-ChildItem \"$env:APPDATA\\\\Code\\\\User\\\\globalStorage\" -Directory | Format-List Name)",
       "PowerShell(Get-ChildItem \"$env:APPDATA\\\\Code\\\\User\\\\workspaceStorage\" -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.Extension -match \"\\\\.\\(jpg|jpeg|png|webp\\)\" -and $_.LastWriteTime -gt \\(Get-Date\\).AddHours\\(-2\\) } | Format-List FullName, LastWriteTime)",
-      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\Sadiqs\\\\.claude\" -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.Extension -match \"\\\\.\\(jpg|jpeg|png|webp\\)\" } | Sort-Object LastWriteTime -Descending | Select-Object -First 20 FullName, LastWriteTime | Format-List)"
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\Sadiqs\\\\.claude\" -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.Extension -match \"\\\\.\\(jpg|jpeg|png|webp\\)\" } | Sort-Object LastWriteTime -Descending | Select-Object -First 20 FullName, LastWriteTime | Format-List)",
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\Sadiqs\\\\Desktop\\\\claude\\\\art-shop\" -Recurse -Force)",
+      "Bash(Select-Object FullName)",
+      "Bash(ConvertTo-Csv -NoTypeInformation)",
+      "Bash(Out-String)"
     ]
   }
 }
