@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { escapeHtml } from "@/lib/escapeHtml";
+import { rateLimit } from "@/lib/rateLimit";
 
 interface CommissionRequest {
   name: string;
@@ -37,8 +39,8 @@ async function sendCommissionEmail(data: CommissionRequest) {
   const row = (label: string, value?: string) =>
     value
       ? `<tr>
-          <td style="padding:8px 0;color:#78716c;width:160px;vertical-align:top">${label}</td>
-          <td style="padding:8px 0">${value}</td>
+          <td style="padding:8px 0;color:#78716c;width:160px;vertical-align:top">${escapeHtml(label)}</td>
+          <td style="padding:8px 0">${escapeHtml(value)}</td>
         </tr>`
       : "";
 
@@ -65,20 +67,20 @@ async function sendCommissionEmail(data: CommissionRequest) {
 
         <div style="margin-top:20px;background:#fafaf9;border-left:3px solid #d97706;padding:16px 20px;border-radius:4px">
           <p style="margin:0 0 6px;font-size:12px;color:#78716c;text-transform:uppercase;letter-spacing:0.08em">Concept &amp; Description</p>
-          <p style="margin:0;line-height:1.6;white-space:pre-wrap">${data.concept}</p>
+          <p style="margin:0;line-height:1.6;white-space:pre-wrap">${escapeHtml(data.concept)}</p>
         </div>
 
         ${
           data.notes
             ? `<div style="margin-top:16px;background:#fafaf9;border-left:3px solid #a8a29e;padding:16px 20px;border-radius:4px">
                 <p style="margin:0 0 6px;font-size:12px;color:#78716c;text-transform:uppercase;letter-spacing:0.08em">Additional Notes</p>
-                <p style="margin:0;line-height:1.6;white-space:pre-wrap">${data.notes}</p>
+                <p style="margin:0;line-height:1.6;white-space:pre-wrap">${escapeHtml(data.notes)}</p>
               </div>`
             : ""
         }
 
         <p style="margin-top:24px;font-size:13px;color:#a8a29e">
-          Reply directly to this email to respond to the client at <a href="mailto:${data.email}" style="color:#d97706">${data.email}</a>.
+          Reply directly to this email to respond to the client at <a href="mailto:${escapeHtml(data.email)}" style="color:#d97706">${escapeHtml(data.email)}</a>.
         </p>
       </div>
     `,
@@ -94,7 +96,7 @@ async function sendCommissionEmail(data: CommissionRequest) {
         <h2 style="color:#78350f;border-bottom:2px solid #fef3c7;padding-bottom:12px">
           Brief Received
         </h2>
-        <p>Hello ${data.name},</p>
+        <p>Hello ${escapeHtml(data.name)},</p>
         <p>Thank you for submitting your commission brief. I've received all the details and will review your request carefully.</p>
         <p>You can expect a personalised quote and reply within <strong>2 business days</strong>.</p>
         <p style="color:#78716c;font-size:13px">
@@ -109,6 +111,9 @@ async function sendCommissionEmail(data: CommissionRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const limited = rateLimit(req, { limit: 5, windowMs: 60_000 });
+  if (limited) return limited;
+
   try {
     const data: CommissionRequest = await req.json();
 

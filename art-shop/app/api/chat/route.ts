@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
+import { rateLimit } from "@/lib/rateLimit";
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
@@ -32,6 +33,9 @@ Medium guide (use when advising):
 - Wearable (caps, jackets): acrylic on fabric with optional embellishment; one-of-a-kind fashion pieces`;
 
 export async function POST(req: NextRequest) {
+  const limited = rateLimit(req, { limit: 20, windowMs: 60_000 });
+  if (limited) return limited;
+
   try {
     const { messages } = await req.json();
 

@@ -3,7 +3,10 @@ import { createClient } from "@sanity/client";
 import type { SanityImage } from "@/types";
 
 const rawId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ?? "";
-const safeProjectId = /^[a-z0-9-]+$/.test(rawId) ? rawId : "aaaaaaaa";
+if (!rawId || !/^[a-z0-9-]+$/.test(rawId)) {
+  throw new Error("Missing or invalid env var: NEXT_PUBLIC_SANITY_PROJECT_ID");
+}
+const safeProjectId = rawId;
 
 const imageClient = createClient({
   projectId: safeProjectId,

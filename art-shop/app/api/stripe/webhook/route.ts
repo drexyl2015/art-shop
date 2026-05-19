@@ -3,6 +3,7 @@ import { stripe } from "@/lib/stripe/client";
 import { markArtworkSold } from "@/lib/sanity/queries";
 import Stripe from "stripe";
 import nodemailer from "nodemailer";
+import { escapeHtml } from "@/lib/escapeHtml";
 
 async function sendPurchaseNotification(session: Stripe.Checkout.Session) {
   const host = process.env.SMTP_HOST;
@@ -48,18 +49,18 @@ async function sendPurchaseNotification(session: Stripe.Checkout.Session) {
           </tr>
           <tr>
             <td style="padding:8px 0;color:#78716c">Buyer name</td>
-            <td style="padding:8px 0">${buyer?.name ?? "—"}</td>
+            <td style="padding:8px 0">${buyer?.name ? escapeHtml(buyer.name) : "—"}</td>
           </tr>
           <tr>
             <td style="padding:8px 0;color:#78716c">Buyer email</td>
-            <td style="padding:8px 0">${buyer?.email ?? "—"}</td>
+            <td style="padding:8px 0">${buyer?.email ? escapeHtml(buyer.email) : "—"}</td>
           </tr>
           <tr>
             <td style="padding:8px 0;color:#78716c">Ship to</td>
             <td style="padding:8px 0">
-              ${buyer?.address?.line1 ?? ""}${buyer?.address?.line2 ? ", " + buyer.address.line2 : ""}<br/>
-              ${buyer?.address?.city ?? ""} ${buyer?.address?.postal_code ?? ""}<br/>
-              ${buyer?.address?.country ?? ""}
+              ${buyer?.address?.line1 ? escapeHtml(buyer.address.line1) : ""}${buyer?.address?.line2 ? ", " + escapeHtml(buyer.address.line2) : ""}<br/>
+              ${buyer?.address?.city ? escapeHtml(buyer.address.city) : ""} ${buyer?.address?.postal_code ? escapeHtml(buyer.address.postal_code) : ""}<br/>
+              ${buyer?.address?.country ? escapeHtml(buyer.address.country) : ""}
             </td>
           </tr>
           <tr>
@@ -84,13 +85,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Missing signature" }, { status: 400 });
   }
 
+  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+  if (!webhookSecret) {
+    console.error("Missing env var: STRIPE_WEBHOOK_SECRET");
+    return NextResponse.json({ error: "Webhook not configured" }, { status: 500 });
+  }
+
   let event: Stripe.Event;
   try {
-    event = stripe.webhooks.constructEvent(
-      body,
-      sig,
-      process.env.STRIPE_WEBHOOK_SECRET!
-    );
+    event = stripe.webhooks.constructEvent(body, sig, webhookSecret);
   } catch {
     return NextResponse.json(
       { error: "Invalid webhook signature" },
