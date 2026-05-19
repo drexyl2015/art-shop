@@ -5,6 +5,8 @@ import Stripe from "stripe";
 import nodemailer from "nodemailer";
 import { escapeHtml } from "@/lib/escapeHtml";
 
+export const runtime = "nodejs";
+
 async function sendPurchaseNotification(session: Stripe.Checkout.Session) {
   const host = process.env.SMTP_HOST;
   const user = process.env.SMTP_USER;
@@ -114,4 +116,3 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({ received: true });
 }
 
-export const runtime = "nodejs";
