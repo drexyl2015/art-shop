@@ -17,7 +17,7 @@
     "@anthropic-ai/sdk": "^0.95.2",
     "@sanity/client": "^6.18.0",
     "@sanity/image-url": "^1.0.2",
-    "@sanity/vision": "^5.25.0",
+    "@sanity/vision": "^3.99.0",
     "@stripe/react-stripe-js": "^2.7.0",
     "@stripe/stripe-js": "^4.0.0",
     "@types/nodemailer": "^8.0.0",
