@@ -7,7 +7,7 @@ import { AddToCartButton } from "@/components/artwork/AddToCartButton";
 import { Badge } from "@/components/ui/Badge";
 
 interface Props {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
@@ -15,8 +15,9 @@ export async function generateStaticParams() {
   return artworks.map((a) => ({ slug: a.slug.current }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const artwork = await getArtworkBySlug(params.slug);
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const { slug } = await props.params;
+  const artwork = await getArtworkBySlug(slug);
   if (!artwork) return {};
   return {
     title: artwork.title,
@@ -24,8 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function ArtworkDetailPage({ params }: Props) {
-  const artwork = await getArtworkBySlug(params.slug);
+export default async function ArtworkDetailPage(props: Props) {
+  const { slug } = await props.params;
+  const artwork = await getArtworkBySlug(slug);
   if (!artwork) notFound();
 
   const primaryImage = artwork.images?.[0];

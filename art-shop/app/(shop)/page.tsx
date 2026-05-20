@@ -95,101 +95,22 @@ export default async function HomePage() {
       <section className="max-w-7xl mx-auto px-6 py-24">
         <div className="text-center mb-16">
           <p className="text-brand-500 text-xs uppercase tracking-widest mb-2">
-            Two Ways to Own Original Art
+            Made for You
           </p>
           <h2 className="font-serif text-4xl mb-4">How It Works</h2>
           <p className="text-stone-500 text-sm max-w-xl mx-auto leading-relaxed">
-            Whether you fall in love with a piece already on the wall, or carry
-            a specific vision in your mind — there's a path made for you.
+            Have a specific vision in mind? Commission an original artwork made
+            entirely to your specification — from concept to canvas.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {/* ── Path A: Buy from Collection ── */}
-          <div className="bg-stone-50 border border-stone-200 rounded-3xl p-8 flex flex-col">
-            <div className="flex items-center gap-4 mb-6">
-              <div className="w-11 h-11 rounded-full bg-brand-500 text-white flex items-center justify-center text-sm font-bold flex-shrink-0">
-                A
-              </div>
-              <div>
-                <p className="text-xs text-brand-500 uppercase tracking-widest mb-0.5">
-                  Ready to Own
-                </p>
-                <h3 className="font-serif text-2xl leading-tight">
-                  Buy from the Collection
-                </h3>
-              </div>
-            </div>
-
-            <p className="text-stone-500 text-sm leading-relaxed mb-8">
-              Explore an ever-growing collection of original paintings, mixed
-              media, and wearable art. Every piece is one-of-a-kind — once it
-              sells, it is gone forever. No prints. No reproductions.
-            </p>
-
-            <div className="space-y-5 mb-10 flex-1">
-              {[
-                {
-                  icon: Package,
-                  step: "01",
-                  title: "Browse the Gallery",
-                  desc: "Filter by category, medium, or price. Every artwork includes full dimensions, materials, and a detailed description.",
-                },
-                {
-                  icon: CreditCard,
-                  step: "02",
-                  title: "Secure Checkout",
-                  desc: "Pay safely through Stripe. Your payment is encrypted and your details are never stored on our servers.",
-                },
-                {
-                  icon: Truck,
-                  step: "03",
-                  title: "Delivered to Your Door",
-                  desc: "Carefully packed and shipped worldwide via DHL from Dresden, Germany. Tracked from studio to door.",
-                },
-              ].map(({ icon: Icon, step, title, desc }) => (
-                <div key={step} className="flex gap-4">
-                  <div className="flex-shrink-0 w-9 h-9 rounded-full bg-white border border-brand-200 flex items-center justify-center">
-                    <Icon className="w-4 h-4 text-brand-500" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] text-brand-500 font-medium uppercase tracking-widest mb-0.5">
-                      {step}
-                    </p>
-                    <h4 className="font-medium text-stone-800 text-sm mb-0.5">
-                      {title}
-                    </h4>
-                    <p className="text-stone-500 text-xs leading-relaxed">
-                      {desc}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <Link
-              href="/artworks"
-              className="inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-600 text-white px-7 py-3 rounded-full text-sm font-medium transition-colors"
-            >
-              Browse the Collection
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          {/* ── Path B: Commission ── */}
+        <div className="max-w-2xl mx-auto">
+          {/* ── Commission ── */}
           <div className="bg-stone-900 text-stone-50 rounded-3xl p-8 flex flex-col">
-            <div className="flex items-center gap-4 mb-6">
-              <div className="w-11 h-11 rounded-full bg-brand-500 text-white flex items-center justify-center text-sm font-bold flex-shrink-0">
-                B
-              </div>
-              <div>
-                <p className="text-xs text-brand-400 uppercase tracking-widest mb-0.5">
-                  Made for You
-                </p>
-                <h3 className="font-serif text-2xl leading-tight">
-                  Commission Custom Art
-                </h3>
-              </div>
+            <div className="mb-6">
+              <h3 className="font-serif text-2xl leading-tight">
+                Commission Custom Art
+              </h3>
             </div>
 
             <p className="text-stone-400 text-sm leading-relaxed mb-8">
