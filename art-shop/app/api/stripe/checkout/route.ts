@@ -8,9 +8,11 @@ export async function POST(req: NextRequest) {
   if (limited) return limited;
 
   let items: CartItem[];
+  let locale: string | undefined;
   try {
     const body = await req.json();
     items = body?.items;
+    locale = body?.locale;
   } catch {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
@@ -44,6 +46,7 @@ export async function POST(req: NextRequest) {
       line_items,
       success_url: `${siteUrl}/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${siteUrl}/cart`,
+      locale: (locale as "en" | "de" | "ru") || "en",
       shipping_address_collection: { allowed_countries: ["US", "GB", "AU", "CA", "DE", "FR", "NL", "SE", "NO", "DK"] },
       metadata: {
         artworkIds: items.map((i) => i.artworkId).join(","),

@@ -7,6 +7,7 @@ import { Trash2, ShoppingBag, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { useLanguage } from "@/lib/context/LanguageContext";
 
 const VAT_RATE = 0.07; // §12 Abs. 2 Nr. 13 UStG — original artworks
 
@@ -20,6 +21,7 @@ function netAmount(gross: number) {
 
 export default function CartPage() {
   const { items, removeItem, totalPrice, clearCart } = useCartStore();
+  const { lang } = useLanguage();
   const [loading, setLoading] = useState(false);
 
   async function handleCheckout() {
@@ -29,7 +31,7 @@ export default function CartPage() {
       const res = await fetch("/api/stripe/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items }),
+        body: JSON.stringify({ items, locale: lang }),
       });
       const { url, error } = await res.json();
       if (error) throw new Error(error);
