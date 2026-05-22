@@ -3,7 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ShoppingBag, Mail, Tag, Ruler } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ShoppingBag, Mail, Tag, Ruler, ArrowRight, Check } from "lucide-react";
+import toast from "react-hot-toast";
+import { useCartStore } from "@/lib/store/cart";
 import type { StaticArtwork } from "@/lib/data/static-artworks";
 
 interface Props {
@@ -22,6 +25,33 @@ export function StaticGallery({ artworks }: Props) {
 
 function ArtworkCard({ artwork }: { artwork: StaticArtwork }) {
   const [hovered, setHovered] = useState(false);
+  const router = useRouter();
+  const { addItem, items } = useCartStore();
+  const isInCart = items.some((i) => i.artworkId === artwork.id);
+
+  function handleAddToCart() {
+    addItem({
+      artworkId: artwork.id,
+      title: artwork.title,
+      price: artwork.price,
+      image: artwork.image,
+      slug: artwork.slug,
+    });
+    toast.success(`"${artwork.title}" added to cart`);
+  }
+
+  function handleCheckout() {
+    if (!isInCart) {
+      addItem({
+        artworkId: artwork.id,
+        title: artwork.title,
+        price: artwork.price,
+        image: artwork.image,
+        slug: artwork.slug,
+      });
+    }
+    router.push("/cart");
+  }
 
   return (
     <article
@@ -51,19 +81,42 @@ function ArtworkCard({ artwork }: { artwork: StaticArtwork }) {
           <div className="flex gap-2">
             <Link
               href="/contact"
-              className="flex-1 flex items-center justify-center gap-1.5 bg-white text-stone-900 hover:bg-stone-100 py-2.5 rounded-full text-xs font-medium transition-colors"
+              className="flex items-center justify-center gap-1.5 bg-white text-stone-900 hover:bg-stone-100 px-3 py-2.5 rounded-full text-xs font-medium transition-colors"
             >
               <Mail className="w-3.5 h-3.5" />
               Enquire
             </Link>
+
             {artwork.available && (
-              <Link
-                href="/contact"
-                className="flex-1 flex items-center justify-center gap-1.5 bg-brand-500 hover:bg-brand-600 text-white py-2.5 rounded-full text-xs font-medium transition-colors"
-              >
-                <ShoppingBag className="w-3.5 h-3.5" />
-                Purchase
-              </Link>
+              <>
+                <button
+                  type="button"
+                  onClick={handleAddToCart}
+                  disabled={isInCart}
+                  className="flex-1 flex items-center justify-center gap-1.5 bg-brand-500 hover:bg-brand-600 disabled:bg-brand-400 text-white py-2.5 rounded-full text-xs font-medium transition-colors"
+                >
+                  {isInCart ? (
+                    <>
+                      <Check className="w-3.5 h-3.5" />
+                      In Cart
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingBag className="w-3.5 h-3.5" />
+                      Add to Cart
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleCheckout}
+                  className="flex items-center justify-center gap-1.5 bg-stone-900 hover:bg-stone-700 text-white px-3 py-2.5 rounded-full text-xs font-medium transition-colors"
+                >
+                  <ArrowRight className="w-3.5 h-3.5" />
+                  Checkout
+                </button>
+              </>
             )}
           </div>
         </div>
