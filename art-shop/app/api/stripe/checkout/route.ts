@@ -30,7 +30,8 @@ export async function POST(req: NextRequest) {
         currency: "eur",
         product_data: {
           name: item.title,
-          images: item.image ? [item.image] : [],
+          images:
+            item.image && item.image.startsWith("https://") ? [item.image] : [],
           metadata: { artworkId: item.artworkId, slug: item.slug },
         },
         unit_amount: Math.round(item.price * 100),
