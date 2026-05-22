@@ -35,7 +35,8 @@ export default function CartPage() {
       if (error) throw new Error(error);
       window.location.href = url;
     } catch (err) {
-      toast.error("Checkout failed. Please try again.");
+      const msg = err instanceof Error ? err.message : "Checkout failed. Please try again.";
+      toast.error(msg);
       setLoading(false);
     }
   }
@@ -120,6 +121,7 @@ export default function CartPage() {
             <span>€{totalPrice().toLocaleString("de-DE", { minimumFractionDigits: 2 })}</span>
           </div>
           <Button
+            type="button"
             variant="primary"
             size="lg"
             className="w-full"

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { stripe } from "@/lib/stripe/client";
+import { getStripeClient } from "@/lib/stripe/client";
 import { markArtworkSold } from "@/lib/sanity/queries";
 import Stripe from "stripe";
 import nodemailer from "nodemailer";
@@ -95,7 +95,7 @@ export async function POST(req: NextRequest) {
 
   let event: Stripe.Event;
   try {
-    event = stripe.webhooks.constructEvent(body, sig, webhookSecret);
+    event = getStripeClient().webhooks.constructEvent(body, sig, webhookSecret);
   } catch {
     return NextResponse.json(
       { error: "Invalid webhook signature" },
