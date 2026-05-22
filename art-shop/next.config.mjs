@@ -1,5 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    serverComponentsExternalPackages: [
+      "sanity",
+      "next-sanity",
+      "@sanity/client",
+      "@sanity/vision",
+    ],
+  },
   images: {
     remotePatterns: [
       {

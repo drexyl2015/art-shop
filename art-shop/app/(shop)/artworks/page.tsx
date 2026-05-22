@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { getAllArtworks, getAllCategories } from "@/lib/sanity/queries";
 import { ArtworkGrid } from "@/components/artwork/ArtworkGrid";
 import { StaticGallery } from "@/components/artwork/StaticGallery";

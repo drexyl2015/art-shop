@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { getArtist } from "@/lib/sanity/queries";
 import { urlFor } from "@/lib/sanity/image";
 import Image from "next/image";

@@ -1,4 +1,4 @@
-import { getArtworkBySlug, getAllArtworks } from "@/lib/sanity/queries";
+import { getArtworkBySlug } from "@/lib/sanity/queries";
 import { urlFor } from "@/lib/sanity/image";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -6,17 +6,14 @@ import type { Metadata } from "next";
 import { AddToCartButton } from "@/components/artwork/AddToCartButton";
 import { Badge } from "@/components/ui/Badge";
 
-interface Props {
-  params: Promise<{ slug: string }>;
-}
+export const dynamic = "force-dynamic";
 
-export async function generateStaticParams() {
-  const artworks = await getAllArtworks();
-  return artworks.map((a) => ({ slug: a.slug.current }));
+interface Props {
+  params: { slug: string };
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { slug } = await props.params;
+  const { slug } = props.params;
   const artwork = await getArtworkBySlug(slug);
   if (!artwork) return {};
   return {
@@ -26,7 +23,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function ArtworkDetailPage(props: Props) {
-  const { slug } = await props.params;
+  const { slug } = props.params;
   const artwork = await getArtworkBySlug(slug);
   if (!artwork) notFound();
 

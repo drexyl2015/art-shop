@@ -30,7 +30,7 @@ async function verifyToken(token: string): Promise<boolean> {
       ['verify']
     );
     const valid = await crypto.subtle.verify(
-      'HMAC', key, hexToBytes(sig), new TextEncoder().encode(payload)
+      'HMAC', key, hexToBytes(sig).buffer as ArrayBuffer, new TextEncoder().encode(payload)
     );
     if (!valid) return false;
     const { exp } = JSON.parse(base64urlDecode(payload));

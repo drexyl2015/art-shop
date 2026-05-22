@@ -12,7 +12,10 @@
       "Bash(Select-Object Name)",
       "Bash(Get-ChildItem -Path . -Recurse -Name)",
       "Bash(dir /B \"c:\\\\Users\\\\Sadiqs\\\\Desktop\\\\claude\\\\art-shop\")",
-      "Bash(node -e \"const c=require\\('crypto'\\);console.log\\('AUTH_SECRET='+c.randomBytes\\(32\\).toString\\('hex'\\)\\);console.log\\('ADMIN_PASSWORD_HASH='+c.createHash\\('sha256'\\).update\\('art-shop-v1'+'3933'\\).digest\\('hex'\\)\\);\")"
+      "Bash(node -e \"const c=require\\('crypto'\\);console.log\\('AUTH_SECRET='+c.randomBytes\\(32\\).toString\\('hex'\\)\\);console.log\\('ADMIN_PASSWORD_HASH='+c.createHash\\('sha256'\\).update\\('art-shop-v1'+'3933'\\).digest\\('hex'\\)\\);\")",
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\Sadiqs\\\\Desktop\\\\claude\\\\art-shop\" -Force)",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\Sadiqs\\\\Desktop\\\\claude\\\\art-shop\" -Depth 1 | Where-Object { !$_.Name.StartsWith\\('.'\\) } | Select-Object Name, PSIsContainer | Format-List)",
+      "Bash(npm run *)"
     ]
   }
 }
