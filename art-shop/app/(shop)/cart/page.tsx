@@ -8,6 +8,16 @@ import { Button } from "@/components/ui/Button";
 import { useState } from "react";
 import toast from "react-hot-toast";
 
+const VAT_RATE = 0.07; // §12 Abs. 2 Nr. 13 UStG — original artworks
+
+function vatAmount(gross: number) {
+  return gross * (VAT_RATE / (1 + VAT_RATE));
+}
+
+function netAmount(gross: number) {
+  return gross - vatAmount(gross);
+}
+
 export default function CartPage() {
   const { items, removeItem, totalPrice, clearCart } = useCartStore();
   const [loading, setLoading] = useState(false);
@@ -70,7 +80,7 @@ export default function CartPage() {
                   {item.title}
                 </Link>
                 <p className="text-stone-500 text-sm mt-1">
-                  ${item.price.toLocaleString()}
+                  €{item.price.toLocaleString("de-DE", { minimumFractionDigits: 2 })}
                 </p>
               </div>
               <button
@@ -91,13 +101,23 @@ export default function CartPage() {
             {items.map((item) => (
               <div key={item.artworkId} className="flex justify-between">
                 <span className="truncate pr-4">{item.title}</span>
-                <span className="flex-shrink-0">${item.price.toLocaleString()}</span>
+                <span className="flex-shrink-0">€{item.price.toLocaleString("de-DE", { minimumFractionDigits: 2 })}</span>
               </div>
             ))}
           </div>
-          <div className="border-t border-stone-200 pt-4 mb-6 flex justify-between font-medium">
-            <span>Total</span>
-            <span>${totalPrice().toLocaleString()}</span>
+          <div className="border-t border-stone-200 pt-3 space-y-1.5 text-sm text-stone-500 mb-3">
+            <div className="flex justify-between">
+              <span>Netto</span>
+              <span>€{netAmount(totalPrice()).toLocaleString("de-DE", { minimumFractionDigits: 2 })}</span>
+            </div>
+            <div className="flex justify-between">
+              <span>MwSt. 7% (inkl.)</span>
+              <span>€{vatAmount(totalPrice()).toLocaleString("de-DE", { minimumFractionDigits: 2 })}</span>
+            </div>
+          </div>
+          <div className="border-t border-stone-200 pt-3 mb-6 flex justify-between font-medium text-stone-900">
+            <span>Gesamt (inkl. MwSt.)</span>
+            <span>€{totalPrice().toLocaleString("de-DE", { minimumFractionDigits: 2 })}</span>
           </div>
           <Button
             variant="primary"
