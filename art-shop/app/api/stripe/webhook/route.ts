@@ -25,7 +25,7 @@ async function sendPurchaseNotification(session: Stripe.Checkout.Session) {
   const transport = nodemailer.createTransport({
     host,
     port: Number(process.env.SMTP_PORT ?? 587),
-    secure: false,
+    secure: Number(process.env.SMTP_PORT ?? 587) === 465,
     auth: { user, pass },
   });
 
